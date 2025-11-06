@@ -40,6 +40,7 @@ namespace PacientApp1
                 return;
             }
 
+            
             CurrentPatient.AppointmentStories.Add(new Appointment
             {
                 Date = DateTime.Now.ToString("dd.MM.yyyy HH:mm"),

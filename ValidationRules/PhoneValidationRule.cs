@@ -16,15 +16,14 @@ namespace PacientApp1.ValidationRules
 
             string digitsOnly = new string(input.Where(char.IsDigit).ToArray());
 
-            if (digitsOnly.Length != 11 && digitsOnly.Length != 10)
+            if (digitsOnly.Length != 10)
             {
-                return new ValidationResult(false, "Номер телефона должен содержать 10 или 11 цифр");
+                return new ValidationResult(false, "Номер телефона должен содержать 10 цифр (без +7)");
             }
 
-            if (digitsOnly.Length == 11 && !(digitsOnly.StartsWith("7") || digitsOnly.StartsWith("8")))
-            {
-                return new ValidationResult(false, "Номер должен начинаться с 7 или 8");
-            }
+            // 900 000 00 00 - 10 символов
+
+
 
             return ValidationResult.ValidResult;
         }

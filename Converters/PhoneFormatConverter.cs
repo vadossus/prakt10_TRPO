@@ -18,27 +18,8 @@ namespace PacientApp1.Converters
 
             string digitsOnly = new string(cleanedPhone.Where(char.IsDigit).ToArray());
 
-            if (cleanedPhone.StartsWith("+7") && digitsOnly.Length == 11)
-            {
-                // +7 900 000 00 00 -> +7 (900) 000 00 00
-                return $"+7 ({digitsOnly.Substring(1, 3)}) {digitsOnly.Substring(4, 3)} {digitsOnly.Substring(7, 2)} {digitsOnly.Substring(9, 2)}";
-            }
-            else if (cleanedPhone.StartsWith("+8") && digitsOnly.Length == 11)
-            {
-                // +8 900 000 00 00 -> +7 (900) 000 00 00
-                return $"+7 ({digitsOnly.Substring(1, 3)}) {digitsOnly.Substring(4, 3)} {digitsOnly.Substring(7, 2)} {digitsOnly.Substring(9, 2)}";
-            }
-            else if (digitsOnly.Length == 11 && digitsOnly.StartsWith("7"))
-            {
-                // 7 900 000 00 00 -> +7 (900) 000 00 00
-                return $"+7 ({digitsOnly.Substring(1, 3)}) {digitsOnly.Substring(4, 3)} {digitsOnly.Substring(7, 2)} {digitsOnly.Substring(9, 2)}";
-            }
-            else if (digitsOnly.Length == 11 && digitsOnly.StartsWith("8"))
-            {
-                // 8 900 000 00 00 -> +7 (900) 000 00 00
-                return $"+7 ({digitsOnly.Substring(1, 3)}) {digitsOnly.Substring(4, 3)} {digitsOnly.Substring(7, 2)} {digitsOnly.Substring(9, 2)}";
-            }
-            else if (digitsOnly.Length == 10)
+
+            if (digitsOnly.Length == 10)
             {
                 // 900 000 00 00 -> +7 (900) 000 00 00
                 return $"+7 ({digitsOnly.Substring(0, 3)}) {digitsOnly.Substring(3, 3)} {digitsOnly.Substring(6, 2)} {digitsOnly.Substring(8, 2)}";

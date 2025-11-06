@@ -7,22 +7,22 @@
       xmlns:converters="clr-namespace:PacientApp1.Converters"
       xmlns:validators="clr-namespace:PacientApp1.ValidationRules"
       mc:Ignorable="d"
-      Title="AppointmentPage" Height="578" Width="869">
+      Title="AppointmentPage" Height="598" Width="869">
 
     <Page.Resources>
         <converters:AgeConverter x:Key="ageConverter"/>
         <converters:DaysSinceLastAppointmentConverter x:Key="daysSinceAppointmentConverter"/>
         <converters:PhoneFormatConverter x:Key="phoneConverter"/>
     </Page.Resources>
-    
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto" MinHeight="62"/>
         </Grid.RowDefinitions>
 
-        <Border Style="{StaticResource BaseBorderStyle}">
+        <Border Style="{StaticResource BaseBorderStyle}" >
             <StackPanel>
                 <Label Content="Информация о пациенте" Style="{StaticResource SectionLabelStyle}"/>
                 <StackPanel Style="{StaticResource FormStackPanelStyle}">
@@ -38,19 +38,16 @@
                 <StackPanel Style="{StaticResource FormStackPanelStyle}">
                     <TextBlock Text="Дата рождения: "/>
                     <TextBlock Text="{Binding CurrentPatient.Birthday}"/>
-                    <TextBlock Text="   Возраст: "/>
-                    <TextBlock Text="{Binding CurrentPatient.Birthday, Converter={StaticResource ageConverter}}"/>
+                    <TextBlock Text="{Binding CurrentPatient.Birthday, Converter={StaticResource ageConverter}, StringFormat='  Возраст: {0}'}"/>
                 </StackPanel>
                 <StackPanel Style="{StaticResource FormStackPanelStyle}">
-                    <TextBlock Text="Телефон: " />
-                    <TextBlock Text="{Binding CurrentPatient.PhoneNumber, Converter={StaticResource phoneConverter}}"/>
-                    <TextBlock Text="   Дни с последнего приема: "/>
-                    <TextBlock Text="{Binding CurrentPatient.AppointmentStories, Converter={StaticResource daysSinceAppointmentConverter}}"/>
+                    <TextBlock Text="{Binding CurrentPatient.PhoneNumber, Converter={StaticResource phoneConverter}, StringFormat='Телефон: {0}'}"/>
+                    <TextBlock Text="{Binding CurrentPatient.AppointmentStories, Converter={StaticResource daysSinceAppointmentConverter}, StringFormat='  Дни с последнего приема: {0}'}"/>
                 </StackPanel>
             </StackPanel>
         </Border>
 
-        <Grid Grid.Row="1">
+        <Grid Grid.Row="1" Grid.RowSpan="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="350"/>
@@ -95,12 +92,34 @@
                         </TextBox>
                     </StackPanel>
 
+                    <ItemsControl ItemsSource="{Binding ElementName=DiagnosisTextBox, Path=(Validation.Errors)}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ErrorContent}" Style="{StaticResource ErrorTextAppoinmentStyle}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
                     <StackPanel>
                         <Label Content="Рекомендации" Style="{StaticResource BaseLabelStyle}"/>
-                        <TextBox x:Name="RecommendationsTextBox"
-                                 Text="{Binding NewAppointment.Recommendations, Mode=TwoWay}"
-                                 Style="{StaticResource RecommendationTextBox}"/>   
+                        <TextBox x:Name="RecommendationsTextBox" Style="{StaticResource RecommendationTextBox}">
+                            <TextBox.Text>
+                                <Binding Path="NewAppointment.Recommendations" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                    <Binding.ValidationRules>
+                                        <validators:RequiredRule/>
+                                    </Binding.ValidationRules>
+                                </Binding>
+                            </TextBox.Text>
+                        </TextBox>
                     </StackPanel>
+
+                    <ItemsControl ItemsSource="{Binding ElementName=RecommendationsTextBox, Path=(Validation.Errors)}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ErrorContent}" Style="{StaticResource ErrorTextAppoinmentStyle}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
 
                     <Button Content="Сохранить прием" Style="{StaticResource AddButtonStyle}" Click="SaveAppointment_Click"/>
                 </StackPanel>

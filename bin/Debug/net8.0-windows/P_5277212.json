@@ -1,0 +1,17 @@
+{
+  "id": 5277212,
+  "name": "Test",
+  "lastName": "TestName",
+  "middleName": "TestMiddlename",
+  "birthday": "21.05.2005",
+  "phoneNumber": "9802220065",
+  "appointmentStories": [
+    {
+      "date": "06.11.2025 09:08",
+      "doctorId": 19306,
+      "doctorName": "TestSurname TestName TestMidname",
+      "diagnosis": "SDVG",
+      "recommendations": "TEst"
+    }
+  ]
+}

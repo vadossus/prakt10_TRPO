@@ -79,6 +79,14 @@
         <Setter Property="HorizontalAlignment" Value="Center"/>
     </Style>
 
+    <Style x:Key="ErrorTextAppoinmentStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="Red"/>
+        <Setter Property="FontSize" Value="9"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="Margin" Value="5,2,0,0"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+    
     <Style x:Key="ScrollViewerStyle" TargetType="ScrollViewer">
         <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
